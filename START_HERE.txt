@@ -1,0 +1,37 @@
+STUDENT SKILLS DEVELOPMENT AND ANALYTICS PLATFORM
+Computer Engineering Department Edition — 8 December 2026
+
+RUN ON WINDOWS
+1. Extract this ZIP.
+2. Open the `skills_platform_submission` folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Run these commands one by one:
+
+   py -3 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   $env:SKILLS_SESSION_SECRET = (python -c "import secrets; print(secrets.token_urlsafe(48))")
+   uvicorn app:app --reload
+
+5. Open http://127.0.0.1:8000
+
+DEMO ACCOUNTS
+Student: student / Student123!
+Faculty: faculty / Faculty123!
+Admin:   admin / Admin123!
+
+DEMO FLOW
+Student: Career Paths > select path > open module > pass MCQ > submit practical.
+Faculty: Path Practical Reviews > inspect submission > enter score >= 70 > approve.
+Student: next module unlocks; final readiness appears after every module is verified.
+Admin: Manage Curriculum and Faculty Assignments.
+Community: Department Community for private messages and group discussions; Peer Help / Q&A for questions.
+Leaderboard: separate completed-path rankings with contact links.
+
+IMPORTANT
+- Back up skills_platform.db before replacing/upgrading the project. Never delete it if you need existing records.
+- New administrator-created paths remain unpublished until at least 8 modules are configured.
+- Automatic coding evaluation requires Docker and the separate judge worker. It has not been executed in this build environment; do not claim live Docker judging until you validate it on the target host.
+- Read README.md, IMPLEMENTATION_STATUS_2026-12-08.md and TEST_RESULTS_2026-12-08.md before demonstration or paper submission.
+- This is a functional academic prototype, not a production-certified or empirically PhD-validated system.
