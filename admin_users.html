@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">ADMINISTRATION</p><h1>User management</h1><p class="muted">Create student, faculty and administrator accounts for a local academic demonstration.</p></div></div>
+<div class="row g-4">
+ <div class="col-lg-5"><section class="panel p-4"><h2 class="h5 mb-3">Create account</h2>
+ <form method="post" action="/admin/users">
+ <input type="hidden" name="csrf" value="{{ csrf_token }}">
+ <label class="form-label">Username</label><input class="form-control mb-3" name="username" minlength="3" maxlength="40" required>
+ <label class="form-label">Full name</label><input class="form-control mb-3" name="name" maxlength="120" required>
+ <label class="form-label">Email (optional)</label><input class="form-control mb-3" type="email" name="email">
+ <label class="form-label">Temporary password</label><input class="form-control mb-3" type="password" name="password" minlength="12" required>
+ <label class="form-label">Role</label><select class="form-select mb-3" name="role"><option value="student">Student</option><option value="faculty">Faculty</option><option value="admin">Administrator</option></select>
+ <button class="btn btn-primary">Create account</button></form></section></div>
+ <div class="col-lg-7"><section class="panel p-4"><h2 class="h5 mb-3">Registered accounts</h2><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Email</th></tr></thead><tbody>
+ {% for item in users %}<tr><td>{{ item.name }}</td><td>{{ item.username }}</td><td><span class="badge text-bg-light">{{ item.role|title }}</span></td><td>{{ item.email or '—' }}</td></tr>{% endfor %}
+ </tbody></table></div><p class="small text-muted mb-0">For a real institutional deployment, add verified email workflows, password reset, audit logging and managed identity integration.</p></section></div>
+</div>
+{% endblock %}
